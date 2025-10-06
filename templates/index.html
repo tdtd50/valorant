@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>无畏契约智能助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定义样式 */
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .mobile-sidebar {
+            transform: translateX(-100%);
+        }
+        .mobile-sidebar.open {
+            transform: translateX(0);
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- 移动端菜单按钮 -->
+    <div class="md:hidden fixed top-4 left-4 z-50">
+        <button onclick="toggleMobileSidebar()" class="bg-red-600 text-white p-2 rounded-lg">
+            ☰
+        </button>
+    </div>
+
+    <div class="flex h-screen">
+        <!-- 侧边栏 -->
+        <div class="sidebar w-72 bg-white border-r flex flex-col">
+            <!-- 标题区域 -->
+            <div class="p-4 border-b bg-red-600 text-white">
+                <h1 class="text-xl font-bold">无畏契约助手</h1>
+                <p class="text-sm opacity-90">智能游戏知识库</p>
+            </div>
+
+            <!-- 快捷问题区域 -->
+            <div class="p-4 border-b">
+                <h3 class="font-semibold text-gray-700 mb-3 text-lg">快捷提问</h3>
+                <div class="space-y-2">
+                    <button onclick="askQuickQuestion('猎枭的技能是什么？')"
+                            class="w-full text-left text-base bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                        🎯 猎枭技能介绍
+                    </button>
+                    <button onclick="askQuickQuestion('暴徒的价格和伤害是多少？')"
+                            class="w-full text-left text-base bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                        🔫 暴徒武器信息
+                    </button>
+                    <button onclick="askQuickQuestion('所有决斗者角色有哪些？')"
+                            class="w-full text-left text-base bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                        ⚔️ 决斗者列表
+                    </button>
+                    <button onclick="askQuickQuestion('最新版本更新内容？')"
+                            class="w-full text-left text-base bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                        📢 版本最新资讯
+                    </button>
+                    <button onclick="askQuickQuestion('新手推荐玩什么特工？')"
+                            class="w-full text-left text-base bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                        👶 新手推荐
+                    </button>
+                </div>
+            </div>
+
+            <!-- 功能区域 -->
+            <div class="p-4 border-b">
+                <h3 class="font-semibold text-gray-700 mb-3">功能</h3>
+                <div class="space-y-2">
+                    <button onclick="clearChat()"
+                            class="w-full text-left text-sm bg-blue-50 hover:bg-blue-100 text-blue-700 p-2 rounded transition">
+                        🗑️ 清空对话
+                    </button>
+                    <button onclick="toggleTheme()"
+                            class="w-full text-left text-sm bg-gray-800 hover:bg-gray-700 text-white p-2 rounded transition">
+                        🌙 切换主题
+                    </button>
+                </div>
+            </div>
+
+            <!-- 游戏信息区域 -->
+            <div class="p-4 flex-1">
+                <h3 class="font-semibold text-gray-700 mb-3">游戏信息</h3>
+                <div class="text-sm text-gray-600 space-y-1">
+                    <div>🎮 特工数量: 27+</div>
+                    <div>🗺️ 地图数量: 12+</div>
+                    <div>🔫 武器类型: 18+</div>
+                    <div>🏆 角色定位: 4种</div>
+                </div>
+            </div>
+
+            <!-- 底部信息 -->
+            <div class="p-4 border-t bg-gray-50">
+                <div class="text-xs text-gray-500">
+                    <div>数据来源: 官方网站</div>
+                    <div>Powered by Coze + Flask</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端侧边栏遮罩 -->
+        <div id="mobileOverlay" onclick="toggleMobileSidebar()"
+             class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+        <!-- 移动端侧边栏 -->
+        <div id="mobileSidebar" class="mobile-sidebar fixed left-0 top-0 w-64 h-full bg-white z-50 md:hidden">
+            <!-- 内容与桌面端侧边栏相同 -->
+            <div class="p-4 border-b bg-red-600 text-white">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-xl font-bold">无畏契约助手</h1>
+                    <button onclick="toggleMobileSidebar()" class="text-white">✕</button>
+                </div>
+            </div>
+            <div class="overflow-y-auto h-full">
+                <!-- 这里放置与桌面端相同的侧边栏内容 -->
+                <div class="p-4 border-b">
+                    <h3 class="font-semibold text-gray-700 mb-3">快捷提问</h3>
+                    <div class="space-y-2">
+                        <button onclick="askQuickQuestion('猎枭的技能是什么？')"
+                                class="w-full text-left text-sm bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                            🎯 猎枭技能介绍
+                        </button>
+                        <button onclick="askQuickQuestion('暴徒的价格和伤害是多少？')"
+                                class="w-full text-left text-sm bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                            🔫 暴徒武器信息
+                        </button>
+                        <button onclick="askQuickQuestion('所有决斗者角色有哪些？')"
+                                class="w-full text-left text-sm bg-gray-100 hover:bg-gray-200 p-2 rounded transition">
+                            ⚔️ 决斗者列表
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="flex-1 flex flex-col">
+            <!-- 顶部标题栏 -->
+            <header class="bg-white border-b p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">无畏契约智能助手</h1>
+                        <p class="text-sm text-gray-600">随时为您解答游戏相关问题</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 聊天区域 -->
+            <div id="chat-container" class="flex-1 p-4 overflow-y-auto bg-white">
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <!-- 欢迎消息 -->
+                    <div class="text-center py-8">
+                        <div class="bg-red-50 inline-block p-6 rounded-2xl">
+                            <h2 class="text-xl font-bold text-red-700 mb-2">🎮 欢迎使用无畏契约助手！</h2>
+                            <p class="text-gray-600">我可以为您解答关于特工、武器、地图、战术等各种游戏问题</p>
+                        </div>
+                    </div>
+
+                    <!-- 消息会动态添加到这里 -->
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="bg-white border-t p-4 shadow-lg">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex space-x-3">
+                        <input type="text" id="user-input"
+                               placeholder="询问关于特工、武器、战术、版本更新..."
+                               class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                               onkeypress="handleKeyPress(event)">
+                        <button onclick="sendMessage()"
+                                class="bg-red-600 text-white px-6 py-3 rounded-xl hover:bg-red-700 transition font-semibold">
+                            发送
+                        </button>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-2">
+                        提示：点击侧边栏的快捷问题或直接输入您的问题
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 发送消息函数
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // 添加用户消息到界面
+            addMessage('user', message);
+            input.value = '';
+
+            // 显示加载状态
+            const loadingId = showLoading();
+
+            try {
+                // 调用你的Flask后端
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+
+                // 移除加载状态
+                removeLoading(loadingId);
+
+                // 添加AI回复到界面
+                if (data.success) {
+                    addMessage('assistant', data.reply);
+                } else {
+                    addMessage('assistant', '抱歉，出现了错误：' + data.reply);
+                }
+            } catch (error) {
+                removeLoading(loadingId);
+                addMessage('assistant', '抱歉，网络连接出现问题，请稍后重试。');
+            }
+        }
+
+        // 添加快捷问题函数
+        function askQuickQuestion(question) {
+            document.getElementById('user-input').value = question;
+            sendMessage();
+            // 在移动端自动关闭侧边栏
+            if (window.innerWidth < 768) {
+                toggleMobileSidebar();
+            }
+        }
+
+                // 在sendMessage函数中优化提示
+        function addMessage(role, content) {
+            const container = document.getElementById('chat-container');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = role === 'user'
+                ? 'flex justify-end'
+                : 'flex justify-start';
+
+            const bubble = document.createElement('div');
+            bubble.className = role === 'user'
+                ? 'bg-red-600 text-white p-4 rounded-2xl rounded-tr-none max-w-[80%]'
+                : 'bg-gray-100 text-gray-800 p-4 rounded-2xl rounded-tl-none max-w-[80%]';
+
+            // 处理AI回复的格式化（如果有Markdown格式）
+            if (role === 'assistant' && content.includes('###') || content.includes('**')) {
+                // 简单的Markdown处理
+                let formattedContent = content
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/### (.*?)\n/g, '<h3 class="font-bold mt-2 mb-1">$1</h3>')
+                    .replace(/\n/g, '<br>');
+                bubble.innerHTML = formattedContent;
+            } else {
+                // 普通文本，保留换行
+                bubble.innerHTML = content.replace(/\n/g, '<br>');
+            }
+
+            messageDiv.appendChild(bubble);
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // 显示加载状态
+        function showLoading() {
+            const container = document.getElementById('chat-container');
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'flex justify-start';
+            loadingDiv.id = 'loading-' + Date.now();
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-gray-100 text-gray-800 p-4 rounded-2xl rounded-tl-none';
+            bubble.innerHTML = '<div class="flex space-x-2"><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div></div>';
+
+            loadingDiv.appendChild(bubble);
+            container.appendChild(loadingDiv);
+            container.scrollTop = container.scrollHeight;
+
+            return loadingDiv.id;
+        }
+
+        // 移除加载状态
+        function removeLoading(loadingId) {
+            const loadingElement = document.getElementById(loadingId);
+            if (loadingElement) {
+                loadingElement.remove();
+            }
+        }
+
+        // 清空聊天
+        function clearChat() {
+            const container = document.getElementById('chat-container');
+            // 保留欢迎消息
+            const welcomeMessage = container.querySelector('.text-center');
+            container.innerHTML = '';
+            if (welcomeMessage) {
+                container.appendChild(welcomeMessage);
+            }
+        }
+
+        // 切换移动端侧边栏
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        // 切换主题（简单示例）
+        function toggleTheme() {
+            document.body.classList.toggle('bg-gray-900');
+            document.body.classList.toggle('text-white');
+            alert('主题切换功能待完善');
+        }
+
+        // 回车键发送
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('无畏契约助手已初始化');
+        });
+    </script>
+</body>
+</html>
